@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
-import { Camera, Upload, Volume2, AlertTriangle, CheckCircle2, Info } from "lucide-react"
+import { useState, useRef } from "react"
+import { Camera, Upload, Volume2, AlertTriangle, CheckCircle2, Info, X, RotateCcw } from "lucide-react"
+import Image from "next/image"
 
 type Severity = "low" | "medium" | "high"
 
@@ -25,54 +26,124 @@ const mockDiagnosis = {
 }
 
 export function CropDoctorScreen() {
-  const [uploaded, setUploaded] = useState(false)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [diagnosing, setDiagnosing] = useState(false)
   const [diagnosed, setDiagnosed] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const cameraInputRef = useRef<HTMLInputElement>(null)
 
-  const handleUpload = () => {
-    setUploaded(true)
-    setDiagnosing(true)
-    setTimeout(() => {
-      setDiagnosing(false)
-      setDiagnosed(true)
-    }, 1500)
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    // Validate file type
+    if (!file.type.startsWith("image/")) {
+      return
+    }
+
+    // Validate file size (max 10MB)
+    if (file.size > 10 * 1024 * 1024) {
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const result = event.target?.result as string
+      setImagePreview(result)
+      setDiagnosed(false)
+      setDiagnosing(true)
+      setTimeout(() => {
+        setDiagnosing(false)
+        setDiagnosed(true)
+      }, 1500)
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const handleReset = () => {
+    setImagePreview(null)
+    setDiagnosing(false)
+    setDiagnosed(false)
+    if (fileInputRef.current) fileInputRef.current.value = ""
+    if (cameraInputRef.current) cameraInputRef.current.value = ""
   }
 
   const severity = severityConfig[mockDiagnosis.severity]
 
   return (
     <div className="flex flex-col gap-5 px-4 py-5">
+      {/* Hidden file inputs */}
+      <input
+        ref={cameraInputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="hidden"
+        onChange={handleFileChange}
+        aria-label="Take a photo of your crop"
+      />
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFileChange}
+        aria-label="Upload a crop image from gallery"
+      />
+
       {/* Upload Area */}
       <section aria-label="Upload crop image">
-        {!uploaded ? (
-          <button
-            onClick={handleUpload}
-            className="flex flex-col items-center justify-center gap-4 w-full h-52 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 active:scale-[0.98] transition-transform"
-          >
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10">
-              <Camera className="w-8 h-8 text-primary" />
-            </div>
-            <div className="text-center">
-              <p className="text-base font-bold text-foreground">
-                Take Photo or Upload
-              </p>
-              <p className="text-sm text-muted-foreground">
-                Tap to capture your crop image
-              </p>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Upload className="w-4 h-4" />
-              <span>Or browse from gallery</span>
-            </div>
-          </button>
-        ) : (
-          <div className="w-full h-52 rounded-2xl bg-kisan-green/10 border border-primary/20 flex items-center justify-center">
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-3">
-                <Camera className="w-8 h-8 text-primary" />
+        {!imagePreview ? (
+          <div className="flex flex-col gap-3">
+            {/* Camera button */}
+            <button
+              onClick={() => cameraInputRef.current?.click()}
+              className="flex flex-col items-center justify-center gap-4 w-full h-40 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 active:scale-[0.98] transition-transform"
+            >
+              <div className="flex items-center justify-center w-14 h-14 rounded-full bg-primary/10">
+                <Camera className="w-7 h-7 text-primary" />
               </div>
-              <p className="text-sm font-semibold text-primary">Image uploaded</p>
+              <div className="text-center">
+                <p className="text-base font-bold text-foreground">
+                  Take Photo
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Use camera to capture crop image
+                </p>
+              </div>
+            </button>
+
+            {/* Gallery button */}
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              className="flex items-center justify-center gap-3 w-full h-14 rounded-2xl border border-border bg-card active:scale-[0.98] transition-transform"
+            >
+              <Upload className="w-5 h-5 text-muted-foreground" />
+              <span className="text-sm font-semibold text-foreground">
+                Browse from Gallery
+              </span>
+            </button>
+          </div>
+        ) : (
+          <div className="relative w-full rounded-2xl overflow-hidden border border-primary/20">
+            <div className="relative w-full h-52">
+              <Image
+                src={imagePreview}
+                alt="Uploaded crop image for diagnosis"
+                fill
+                className="object-cover"
+                unoptimized
+              />
             </div>
+            {/* Reset button overlay */}
+            <button
+              onClick={handleReset}
+              className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-foreground/80 text-background text-xs font-semibold backdrop-blur-sm active:scale-95 transition-transform"
+              aria-label="Remove image and try again"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Retake
+            </button>
           </div>
         )}
       </section>
