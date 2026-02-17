@@ -8,9 +8,11 @@ import { SchemeNavigatorScreen } from "./scheme-navigator-screen"
 import { SoilHealthScreen } from "./soil-health-screen"
 import { GrowthTrackerScreen } from "./growth-tracker-screen"
 import { IrrigationPlannerScreen } from "./irrigation-planner-screen"
+import { LanguageSelectionScreen } from "./language-selection-screen"
 import { BottomNav } from "./bottom-nav"
 import { VoiceOverlay } from "./voice-overlay"
 import { TopBar } from "./top-bar"
+import { useLanguage } from "@/lib/i18n/language-context"
 
 export type Screen =
   | "home"
@@ -25,6 +27,7 @@ export function AppShell() {
   const [currentScreen, setCurrentScreen] = useState<Screen>("home")
   const [voiceActive, setVoiceActive] = useState(false)
   const [isOffline, setIsOffline] = useState(false)
+  const { hasSelectedLanguage, t } = useLanguage()
 
   // Detect offline status
   useEffect(() => {
@@ -70,13 +73,17 @@ export function AppShell() {
     }
   }
 
+  if (!hasSelectedLanguage) {
+    return <LanguageSelectionScreen />
+  }
+
   return (
     <div className="flex flex-col min-h-[100dvh] max-w-md mx-auto bg-background relative">
       <TopBar currentScreen={currentScreen} onBack={() => setCurrentScreen("home")} />
 
       {isOffline && (
         <div className="bg-kisan-warning/20 text-kisan-brown px-4 py-2 text-center text-sm font-semibold">
-          You are offline. Some features may be unavailable.
+          {t("offlineWarning")}
         </div>
       )}
 

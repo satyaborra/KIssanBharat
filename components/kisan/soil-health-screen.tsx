@@ -3,6 +3,7 @@
 import { useState, useRef } from "react"
 import { Mic, Camera, Upload, CheckCircle2, AlertTriangle, Leaf, RotateCcw } from "lucide-react"
 import Image from "next/image"
+import { useLanguage } from "@/lib/i18n/language-context"
 
 type NutrientLevel = "good" | "low" | "deficient"
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { ChevronDown, Volume2, CheckCircle2, XCircle } from "lucide-react"
+import { useLanguage } from "@/lib/i18n/language-context"
 
 const schemes = [
   {
@@ -68,13 +69,14 @@ const schemes = [
 
 export function SchemeNavigatorScreen() {
   const [expandedId, setExpandedId] = useState<string | null>(null)
+  const { t } = useLanguage()
 
   return (
     <div className="flex flex-col gap-4 px-4 py-5">
       <div>
-        <h3 className="text-lg font-bold text-foreground mb-1">Available Schemes</h3>
+        <h3 className="text-lg font-bold text-foreground mb-1">{t("availableSchemes")}</h3>
         <p className="text-sm text-muted-foreground">
-          Government programs to support farmers
+          {t("govtPrograms")}
         </p>
       </div>
 
@@ -104,12 +106,12 @@ export function SchemeNavigatorScreen() {
                     {scheme.eligible ? (
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/30 text-kisan-success text-xs font-bold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        Eligible
+                        {t("eligible")}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/30 text-destructive text-xs font-bold">
                         <XCircle className="w-3.5 h-3.5" />
-                        Not Eligible
+                        {t("notEligible")}
                       </span>
                     )}
                   </div>
@@ -136,7 +138,7 @@ export function SchemeNavigatorScreen() {
                     aria-label={`Listen to guide for ${scheme.name}`}
                   >
                     <Volume2 className="w-4 h-4" />
-                    Listen Guide
+                    {t("listenGuide")}
                   </button>
                 </div>
               )}

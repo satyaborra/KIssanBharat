@@ -1,6 +1,7 @@
 "use client"
 
 import { TrendingUp, TrendingDown, Minus, Info } from "lucide-react"
+import { useLanguage } from "@/lib/i18n/language-context"
 
 type Trend = "up" | "down" | "stable"
 
@@ -36,6 +37,7 @@ const chartData = [
 ]
 
 export function MarketAnalystScreen() {
+  const { t } = useLanguage()
   const maxVal = Math.max(...chartData.map((d) => d.value))
   const minVal = Math.min(...chartData.map((d) => d.value))
   const range = maxVal - minVal || 1
@@ -51,9 +53,9 @@ export function MarketAnalystScreen() {
           <Info className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <p className="text-sm font-bold text-primary">Recommendation</p>
+          <p className="text-sm font-bold text-primary">{t("recommendation")}</p>
           <p className="text-sm text-foreground leading-relaxed">
-            Hold wheat crop for 3-5 days. Prices expected to rise further due to high demand.
+            {t("holdWheat")}
           </p>
         </div>
       </section>
@@ -63,8 +65,8 @@ export function MarketAnalystScreen() {
         className="p-4 rounded-2xl bg-card border border-border shadow-sm"
         aria-label="Wheat price chart"
       >
-        <h3 className="text-base font-bold text-foreground mb-1">Wheat Price Trend</h3>
-        <p className="text-sm text-muted-foreground mb-4">Last 7 days</p>
+        <h3 className="text-base font-bold text-foreground mb-1">{t("wheatPriceTrend")}</h3>
+        <p className="text-sm text-muted-foreground mb-4">{t("last7Days")}</p>
         <div className="flex items-end gap-2 h-32">
           {chartData.map((d, i) => {
             const height = ((d.value - minVal) / range) * 100
@@ -86,7 +88,7 @@ export function MarketAnalystScreen() {
 
       {/* Crop Price Cards */}
       <section aria-label="Crop prices">
-        <h3 className="text-lg font-bold text-foreground mb-3">Today&apos;s Mandi Prices</h3>
+        <h3 className="text-lg font-bold text-foreground mb-3">{t("todaysMandi")}</h3>
         <div className="flex flex-col gap-3">
           {crops.map((crop) => {
             const trend = trendConfig[crop.trend]
