@@ -1,8 +1,9 @@
 "use client"
 
 import { useState, useRef } from "react"
-import { Camera, Upload, Volume2, AlertTriangle, CheckCircle2, Info, X, RotateCcw } from "lucide-react"
+import { Camera, Upload, Volume2, AlertTriangle, CheckCircle2, Info, RotateCcw } from "lucide-react"
 import Image from "next/image"
+import { useLanguage } from "@/lib/i18n/language-context"
 
 type Severity = "low" | "medium" | "high"
 
@@ -31,6 +32,7 @@ export function CropDoctorScreen() {
   const [diagnosed, setDiagnosed] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const cameraInputRef = useRef<HTMLInputElement>(null)
+  const { t } = useLanguage()
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -105,10 +107,10 @@ export function CropDoctorScreen() {
               </div>
               <div className="text-center">
                 <p className="text-base font-bold text-foreground">
-                  Take Photo
+                  {t("takePhoto")}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Use camera to capture crop image
+                  {t("useCameraCapture")}
                 </p>
               </div>
             </button>
@@ -120,7 +122,7 @@ export function CropDoctorScreen() {
             >
               <Upload className="w-5 h-5 text-muted-foreground" />
               <span className="text-sm font-semibold text-foreground">
-                Browse from Gallery
+                {t("browseGallery")}
               </span>
             </button>
           </div>
@@ -142,7 +144,7 @@ export function CropDoctorScreen() {
               aria-label="Remove image and try again"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Retake
+              {t("retake")}
             </button>
           </div>
         )}
@@ -152,8 +154,8 @@ export function CropDoctorScreen() {
       {diagnosing && (
         <div className="flex flex-col items-center gap-3 py-6">
           <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
-          <p className="text-base font-semibold text-foreground">Analyzing your crop...</p>
-          <p className="text-sm text-muted-foreground">This may take a moment</p>
+          <p className="text-base font-semibold text-foreground">{t("analyzingCrop")}</p>
+          <p className="text-sm text-muted-foreground">{t("thisMayTake")}</p>
         </div>
       )}
 
@@ -166,7 +168,7 @@ export function CropDoctorScreen() {
           >
             <div className="flex items-start justify-between mb-3">
               <div>
-                <p className="text-sm text-muted-foreground font-medium">Detected Disease</p>
+                <p className="text-sm text-muted-foreground font-medium">{t("detectedDisease")}</p>
                 <h3 className="text-xl font-bold text-foreground">{mockDiagnosis.disease}</h3>
               </div>
               <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full ${severity.bgColor}`}>
@@ -184,13 +186,13 @@ export function CropDoctorScreen() {
           {/* Remedies */}
           <section aria-label="Remedies">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-lg font-bold text-foreground">Remedies</h3>
+              <h3 className="text-lg font-bold text-foreground">{t("remedies")}</h3>
               <button
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold active:scale-95 transition-transform"
                 aria-label="Listen to remedies"
               >
                 <Volume2 className="w-4 h-4" />
-                Listen
+                {t("listen")}
               </button>
             </div>
             <div className="flex flex-col gap-2">
