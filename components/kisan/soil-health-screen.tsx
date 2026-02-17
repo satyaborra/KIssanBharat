@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
-import { Mic, Camera, CheckCircle2, AlertTriangle, Leaf } from "lucide-react"
+import { useState, useRef } from "react"
+import { Mic, Camera, Upload, CheckCircle2, AlertTriangle, Leaf, RotateCcw } from "lucide-react"
+import Image from "next/image"
 
 type NutrientLevel = "good" | "low" | "deficient"
 
@@ -35,7 +36,11 @@ const organicSolutions = [
 
 export function SoilHealthScreen() {
   const [tested, setTested] = useState(false)
+  const [analyzing, setAnalyzing] = useState(false)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [checklist, setChecklist] = useState(organicSolutions)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const cameraInputRef = useRef<HTMLInputElement>(null)
 
   const toggleCheck = (index: number) => {
     setChecklist((prev) =>
@@ -43,34 +48,129 @@ export function SoilHealthScreen() {
     )
   }
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    if (!file.type.startsWith("image/")) return
+    if (file.size > 10 * 1024 * 1024) return
+
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const result = event.target?.result as string
+      setImagePreview(result)
+      setAnalyzing(true)
+      setTimeout(() => {
+        setAnalyzing(false)
+        setTested(true)
+      }, 1500)
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const handleSpeak = () => {
+    setImagePreview(null)
+    setAnalyzing(true)
+    setTimeout(() => {
+      setAnalyzing(false)
+      setTested(true)
+    }, 1500)
+  }
+
+  const handleReset = () => {
+    setTested(false)
+    setAnalyzing(false)
+    setImagePreview(null)
+    if (fileInputRef.current) fileInputRef.current.value = ""
+    if (cameraInputRef.current) cameraInputRef.current.value = ""
+  }
+
   return (
     <div className="flex flex-col gap-5 px-4 py-5">
+      {/* Hidden file inputs */}
+      <input
+        ref={cameraInputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="hidden"
+        onChange={handleFileChange}
+        aria-label="Take a photo of your soil"
+      />
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFileChange}
+        aria-label="Upload a soil image from gallery"
+      />
+
       {/* Input Card */}
-      {!tested ? (
+      {!tested && !analyzing ? (
         <section className="flex flex-col gap-3" aria-label="Soil test input">
-          <div className="p-4 rounded-2xl bg-card border border-border shadow-sm">
-            <h3 className="text-base font-bold text-foreground mb-2">Test Your Soil</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Describe your soil condition or upload a soil image
-            </p>
-            <div className="flex gap-3">
+          {imagePreview ? (
+            <div className="relative w-full rounded-2xl overflow-hidden border border-primary/20">
+              <div className="relative w-full h-44">
+                <Image
+                  src={imagePreview}
+                  alt="Uploaded soil image for analysis"
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
               <button
-                onClick={() => setTested(true)}
-                className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold active:scale-[0.98] transition-transform"
+                onClick={handleReset}
+                className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-foreground/80 text-background text-xs font-semibold backdrop-blur-sm active:scale-95 transition-transform"
+                aria-label="Remove image and try again"
               >
-                <Mic className="w-5 h-5" />
-                Speak
-              </button>
-              <button
-                onClick={() => setTested(true)}
-                className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-secondary text-secondary-foreground text-sm font-semibold active:scale-[0.98] transition-transform"
-              >
-                <Camera className="w-5 h-5" />
-                Upload
+                <RotateCcw className="w-3.5 h-3.5" />
+                Retake
               </button>
             </div>
-          </div>
+          ) : (
+            <div className="p-4 rounded-2xl bg-card border border-border shadow-sm">
+              <h3 className="text-base font-bold text-foreground mb-2">Test Your Soil</h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                Describe your soil condition or upload a soil image
+              </p>
+              <div className="flex flex-col gap-2.5">
+                {/* Speak button */}
+                <button
+                  onClick={handleSpeak}
+                  className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold active:scale-[0.98] transition-transform"
+                >
+                  <Mic className="w-5 h-5" />
+                  Speak about your soil
+                </button>
+                {/* Camera + Gallery row */}
+                <div className="flex gap-2.5">
+                  <button
+                    onClick={() => cameraInputRef.current?.click()}
+                    className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-secondary text-secondary-foreground text-sm font-semibold active:scale-[0.98] transition-transform"
+                  >
+                    <Camera className="w-5 h-5" />
+                    Camera
+                  </button>
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-secondary text-secondary-foreground text-sm font-semibold active:scale-[0.98] transition-transform"
+                  >
+                    <Upload className="w-5 h-5" />
+                    Gallery
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
+      ) : analyzing ? (
+        <div className="flex flex-col items-center gap-3 py-8">
+          <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
+          <p className="text-base font-semibold text-foreground">Analyzing soil...</p>
+          <p className="text-sm text-muted-foreground">This may take a moment</p>
+        </div>
       ) : (
         <>
           {/* Deficiency Results */}
@@ -140,6 +240,15 @@ export function SoilHealthScreen() {
               ))}
             </div>
           </section>
+
+          {/* Reset / Test Again */}
+          <button
+            onClick={handleReset}
+            className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl border border-border bg-card text-sm font-semibold text-foreground active:scale-[0.98] transition-transform"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Test Again
+          </button>
         </>
       )}
     </div>
