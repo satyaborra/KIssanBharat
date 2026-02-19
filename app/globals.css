@@ -3,6 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
+<<<<<<< HEAD
 /* ==========================================================================
    LIGHT MODE (DEFAULT THEME)
    ========================================================================== */
@@ -160,12 +161,102 @@
   --muted-foreground: oklch(0.20 0 0);
   --border: oklch(0 0 0);
   /* Hard borders */
+=======
+:root {
+  /* Nature-inspired palette: Forest Green, Warm Cream, Earthy Brown, Sky Blue */
+  --background: oklch(0.97 0.008 90);
+  --foreground: oklch(0.25 0.03 50);
+  --card: oklch(0.995 0.004 90);
+  --card-foreground: oklch(0.25 0.03 50);
+  --popover: oklch(0.995 0.004 90);
+  --popover-foreground: oklch(0.25 0.03 50);
+  --primary: oklch(0.50 0.14 145);
+  --primary-foreground: oklch(0.99 0.005 90);
+  --secondary: oklch(0.94 0.015 90);
+  --secondary-foreground: oklch(0.30 0.04 50);
+  --muted: oklch(0.93 0.012 90);
+  --muted-foreground: oklch(0.50 0.03 50);
+  --accent: oklch(0.65 0.10 220);
+  --accent-foreground: oklch(0.99 0.005 90);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.005 90);
+  --border: oklch(0.90 0.015 90);
+  --input: oklch(0.90 0.015 90);
+  --ring: oklch(0.50 0.14 145);
+  --chart-1: oklch(0.50 0.14 145);
+  --chart-2: oklch(0.65 0.10 220);
+  --chart-3: oklch(0.55 0.10 50);
+  --chart-4: oklch(0.70 0.15 145);
+  --chart-5: oklch(0.75 0.10 80);
+  --radius: 1rem;
+  --sidebar: oklch(0.97 0.008 90);
+  --sidebar-foreground: oklch(0.25 0.03 50);
+  --sidebar-primary: oklch(0.50 0.14 145);
+  --sidebar-primary-foreground: oklch(0.99 0.005 90);
+  --sidebar-accent: oklch(0.94 0.015 90);
+  --sidebar-accent-foreground: oklch(0.30 0.04 50);
+  --sidebar-border: oklch(0.90 0.015 90);
+  --sidebar-ring: oklch(0.50 0.14 145);
+  /* Custom tokens */
+  --kisan-green: oklch(0.50 0.14 145);
+  --kisan-green-light: oklch(0.70 0.15 145);
+  --kisan-brown: oklch(0.55 0.10 50);
+  --kisan-sky: oklch(0.65 0.10 220);
+  --kisan-cream: oklch(0.97 0.008 90);
+  --kisan-warning: oklch(0.80 0.16 80);
+  --kisan-success: oklch(0.65 0.18 150);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 145);
+  --foreground: oklch(0.93 0.01 90);
+  --card: oklch(0.22 0.025 145);
+  --card-foreground: oklch(0.93 0.01 90);
+  --popover: oklch(0.22 0.025 145);
+  --popover-foreground: oklch(0.93 0.01 90);
+  --primary: oklch(0.60 0.16 145);
+  --primary-foreground: oklch(0.15 0.02 145);
+  --secondary: oklch(0.26 0.03 145);
+  --secondary-foreground: oklch(0.93 0.01 90);
+  --muted: oklch(0.26 0.03 145);
+  --muted-foreground: oklch(0.68 0.04 90);
+  --accent: oklch(0.58 0.10 220);
+  --accent-foreground: oklch(0.93 0.01 90);
+  --destructive: oklch(0.50 0.20 27);
+  --destructive-foreground: oklch(0.93 0.01 90);
+  --border: oklch(0.30 0.03 145);
+  --input: oklch(0.30 0.03 145);
+  --ring: oklch(0.60 0.16 145);
+  --chart-1: oklch(0.60 0.16 145);
+  --chart-2: oklch(0.58 0.10 220);
+  --chart-3: oklch(0.65 0.10 50);
+  --chart-4: oklch(0.70 0.15 145);
+  --chart-5: oklch(0.75 0.10 80);
+  --sidebar: oklch(0.20 0.025 145);
+  --sidebar-foreground: oklch(0.93 0.01 90);
+  --sidebar-primary: oklch(0.60 0.16 145);
+  --sidebar-primary-foreground: oklch(0.15 0.02 145);
+  --sidebar-accent: oklch(0.26 0.03 145);
+  --sidebar-accent-foreground: oklch(0.93 0.01 90);
+  --sidebar-border: oklch(0.30 0.03 145);
+  --sidebar-ring: oklch(0.60 0.16 145);
+  --kisan-green: oklch(0.60 0.16 145);
+  --kisan-green-light: oklch(0.50 0.12 145);
+  --kisan-brown: oklch(0.65 0.10 50);
+  --kisan-sky: oklch(0.58 0.10 220);
+  --kisan-cream: oklch(0.22 0.025 145);
+  --kisan-warning: oklch(0.75 0.14 80);
+  --kisan-success: oklch(0.60 0.18 150);
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 }
 
 @theme inline {
   --font-sans: var(--font-nunito), 'Nunito', sans-serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -185,21 +276,28 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+<<<<<<< HEAD
 
   --color-status-safe: var(--status-safe);
   --color-status-warning: var(--status-warning);
   --color-status-urgent: var(--status-urgent);
 
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+<<<<<<< HEAD
 
   --shadow-card: var(--shadow-card);
   --shadow-modal: var(--shadow-modal);
@@ -210,6 +308,22 @@
   --color-kisan-green-light: var(--kisan-green-light);
   --color-kisan-sky: var(--kisan-sky);
   --color-kisan-brown: var(--kisan-brown);
+=======
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-kisan-green: var(--kisan-green);
+  --color-kisan-green-light: var(--kisan-green-light);
+  --color-kisan-brown: var(--kisan-brown);
+  --color-kisan-sky: var(--kisan-sky);
+  --color-kisan-cream: var(--kisan-cream);
+  --color-kisan-warning: var(--kisan-warning);
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   --color-kisan-success: var(--kisan-success);
 }
 
@@ -217,12 +331,16 @@
   * {
     @apply border-border outline-ring/50;
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   body {
     @apply bg-background text-foreground;
   }
 }
 
+<<<<<<< HEAD
 /* 
   ANIMATIONS: "Breathing" and "Alive" 
   Duration: 2s - 3s for calm loops
@@ -289,3 +407,31 @@ button,
 a {
   @apply min-h-[44px] min-w-[44px];
 }
+=======
+/* Mic pulse animation */
+@keyframes mic-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 oklch(0.50 0.14 145 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 20px oklch(0.50 0.14 145 / 0);
+  }
+}
+
+@keyframes mic-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px 5px oklch(0.50 0.14 145 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px 15px oklch(0.50 0.14 145 / 0.15);
+  }
+}
+
+.animate-mic-pulse {
+  animation: mic-pulse 2s ease-in-out infinite;
+}
+
+.animate-mic-glow {
+  animation: mic-glow 2s ease-in-out infinite;
+}
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b

@@ -30,12 +30,17 @@ export const translations: Record<Language, Record<string, string>> = {
     market: "Market",
     schemes: "Schemes",
     soil: "Soil",
+<<<<<<< HEAD
     community: "Community",
     advisor: "AI Advisor",
     advisorSubtitle: "Personalized expert guidance",
 
     // Home screen
     hello: "Hello",
+=======
+
+    // Home screen
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     greeting: "Hello Farmer!",
     howCanIHelp: "How can I help you today?",
     todaysWeather: "Today's Weather",
@@ -63,6 +68,7 @@ export const translations: Record<Language, Record<string, string>> = {
     detectedDisease: "Detected Disease",
     remedies: "Remedies",
     listen: "Listen",
+<<<<<<< HEAD
     confidence: "Confidence",
     treatment: "Treatment",
     saveScan: "Save Scan",
@@ -71,6 +77,8 @@ export const translations: Record<Language, Record<string, string>> = {
     organicOption: "Organic Option",
     detectedDiseaseLabel: "Detected Disease",
     readAloud: "Read Aloud",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     // Market Analyst
     recommendation: "Recommendation",
@@ -97,6 +105,7 @@ export const translations: Record<Language, Record<string, string>> = {
     organicSolutions: "Organic Solutions",
     testAgain: "Test Again",
     optimal: "Optimal",
+<<<<<<< HEAD
     soilHealthCheck: "Soil Health Check",
     uploadSoilPhoto: "Upload a photo to get instant AI analysis.",
     overallHealth: "Overall Health",
@@ -109,6 +118,8 @@ export const translations: Record<Language, Record<string, string>> = {
     soilTypeLabel: "Soil Type",
     moistureLabel: "Moisture",
     recommendationLabel: "Recommendation",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     // Growth Tracker
     wheatGrowth: "Wheat Growth",
@@ -145,6 +156,7 @@ export const translations: Record<Language, Record<string, string>> = {
     good: "Good",
     deficient: "Deficient",
 
+<<<<<<< HEAD
 
     // Change language
     changeLanguage: "Change Language",
@@ -280,6 +292,10 @@ export const translations: Record<Language, Record<string, string>> = {
     farmingMethod: "Farming Method",
     profileSaved: "Profile Saved Successfully",
     incompleteProfile: "Complete your profile to get better recommendations.",
+=======
+    // Change language
+    changeLanguage: "Change Language",
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   },
 
   te: {
@@ -299,12 +315,17 @@ export const translations: Record<Language, Record<string, string>> = {
     market: "మార్కెట్",
     schemes: "పథకాలు",
     soil: "మట్టి",
+<<<<<<< HEAD
     community: "సంఘం",
     advisor: "AI సలహాదారు",
     advisorSubtitle: "వ్యక్తిగత నిపుణుల సలహా",
 
     greeting: "హలో రైతు!",
     hello: "హలో",
+=======
+
+    greeting: "హలో రైతు!",
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     howCanIHelp: "ఈ రోజు మీకు ఎలా సహాయం చేయగలను?",
     todaysWeather: "ఈ రోజు వాతావరణం",
     partlyCloudy: "పాక్షిక మేఘావృతం, ఆర్ద్రత 65%",
@@ -330,6 +351,7 @@ export const translations: Record<Language, Record<string, string>> = {
     detectedDisease: "గుర్తించిన వ్యాధి",
     remedies: "నివారణలు",
     listen: "వినండి",
+<<<<<<< HEAD
     confidence: "నమ్మకం",
     treatment: "చికిత్స",
     saveScan: "స్కాన్ సేవ్ చేయండి",
@@ -338,6 +360,8 @@ export const translations: Record<Language, Record<string, string>> = {
     organicOption: "సేంద్రియ విధానం",
     detectedDiseaseLabel: "గుర్తించిన వ్యాధి",
     readAloud: "చదివి వినిపించు",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     recommendation: "సిఫార్సు",
     holdWheat: "గోధుమ పంటను 3-5 రోజులు నిలుపుకోండి. అధిక డిమాండ్ వల్ల ధరలు మరింత పెరగవచ్చు.",
@@ -361,6 +385,7 @@ export const translations: Record<Language, Record<string, string>> = {
     organicSolutions: "సేంద్రియ పరిష్కారాలు",
     testAgain: "మళ్ళీ పరీక్షించండి",
     optimal: "ఆప్టిమల్",
+<<<<<<< HEAD
     soilHealthCheck: "మట్టి ఆరోగ్య తనిఖీ",
     uploadSoilPhoto: "తక్షణ AI విశ్లేషణ పొందడానికి ఫోటో అప్‌లోడ్ చేయండి.",
     camera: "కెమెరా",
@@ -377,6 +402,8 @@ export const translations: Record<Language, Record<string, string>> = {
     soilTypeLabel: "మట్టి రకం",
     moistureLabel: "తేమ",
     recommendationLabel: "సిఫార్సు",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     wheatGrowth: "గోధుమ పెరుగుదల",
     stageOf: "దశ 4 / 7",
@@ -409,6 +436,7 @@ export const translations: Record<Language, Record<string, string>> = {
     deficient: "లోపం",
 
     changeLanguage: "భాషను మార్చండి",
+<<<<<<< HEAD
     all: "అన్నీ",
     description: "వివరణ",
     noProductsFound: "మీ శోధనకు సరిపోయే ఉత్పత్తులు ఏవీ కనుగొనబడలేదు.",
@@ -496,6 +524,8 @@ export const translations: Record<Language, Record<string, string>> = {
     waterRecorded: "నీరు పోయడం నమోదైంది.",
     photoAdded: "ట్రాకర్‌కు ఫోటో జోడించబడింది.",
     profileSaved: "ప్రొఫైల్ సేవ్ చేయబడింది.",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   },
 
   ta: {
@@ -515,12 +545,17 @@ export const translations: Record<Language, Record<string, string>> = {
     market: "சந்தை",
     schemes: "திட்டங்கள்",
     soil: "மண்",
+<<<<<<< HEAD
     community: "சமூகம்",
     advisor: "AI ஆலோசகர்",
     advisorSubtitle: "தனிப்பயனாக்கப்பட்ட நிபுணர் வழிகாட்டுதல்",
 
     greeting: "வணக்கம் விவசாயி!",
     hello: "வணக்கம்",
+=======
+
+    greeting: "வணக்கம் விவசாயி!",
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     howCanIHelp: "இன்று உங்களுக்கு எப்படி உதவ முடியும்?",
     todaysWeather: "இன்றைய வானிலை",
     partlyCloudy: "ஓரளவு மேகமூட்டம், ஈரப்பதம் 65%",
@@ -546,6 +581,7 @@ export const translations: Record<Language, Record<string, string>> = {
     detectedDisease: "கண்டறியப்பட்ட நோய்",
     remedies: "தீர்வுகள்",
     listen: "கேளுங்கள்",
+<<<<<<< HEAD
     confidence: "நம்பிக்கை",
     treatment: "சிகிச்சை",
     saveScan: "ஸ்கானை சேமி",
@@ -554,6 +590,8 @@ export const translations: Record<Language, Record<string, string>> = {
     organicOption: "இயற்கை வழி",
     detectedDiseaseLabel: "கண்டறியப்பட்ட நோய்",
     readAloud: "படித்து காட்டு",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     recommendation: "பரிந்துரை",
     holdWheat: "கோதுமை பயிரை 3-5 நாட்கள் வைத்திருங்கள். அதிக தேவை காரணமாக விலைகள் மேலும் உயரும்.",
@@ -577,6 +615,7 @@ export const translations: Record<Language, Record<string, string>> = {
     organicSolutions: "இயற்கை தீர்வுகள்",
     testAgain: "மீண்டும் சோதியுங்கள்",
     optimal: "உகந்த",
+<<<<<<< HEAD
     soilHealthCheck: "மண் ஆரோக்கிய சோதனை",
     uploadSoilPhoto: "உடனடி AI பகுப்பாய்வைப் பெற புகைப்படத்தைப் பதிவேற்றவும்.",
     camera: "கேமரா",
@@ -593,6 +632,8 @@ export const translations: Record<Language, Record<string, string>> = {
     soilTypeLabel: "மண் வகை",
     moistureLabel: "ஈரப்பதம்",
     recommendationLabel: "பரிந்துரை",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     wheatGrowth: "கோதுமை வளர்ச்சி",
     stageOf: "நிலை 4 / 7",
@@ -625,6 +666,7 @@ export const translations: Record<Language, Record<string, string>> = {
     deficient: "குறைபாடு",
 
     changeLanguage: "மொழியை மாற்று",
+<<<<<<< HEAD
     all: "அனைத்தும்",
     description: "விளக்கம்",
     noProductsFound: "உங்கள் தேடலுக்குப் பொருந்தக்கூடிய தயாரிப்புகள் எதுவும் இல்லை.",
@@ -712,6 +754,8 @@ export const translations: Record<Language, Record<string, string>> = {
     waterRecorded: "நீர்ப்பாசனம் பதிவு செய்யப்பட்டது.",
     photoAdded: "கண்காணிப்பில் புகைப்படம் சேர்க்கப்பட்டது.",
     profileSaved: "சுயவிவரம் சேமிக்கப்பட்டது.",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   },
 
   hi: {
@@ -731,12 +775,17 @@ export const translations: Record<Language, Record<string, string>> = {
     market: "बाज़ार",
     schemes: "योजनाएँ",
     soil: "मिट्टी",
+<<<<<<< HEAD
     community: "समुदाय",
     advisor: "AI सलाहकार",
     advisorSubtitle: "व्यक्तिगत विशेषज्ञ सलाह",
 
     greeting: "नमस्ते किसान!",
     hello: "नमस्ते",
+=======
+
+    greeting: "नमस्ते किसान!",
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     howCanIHelp: "आज मैं आपकी कैसे मदद कर सकता हूँ?",
     todaysWeather: "आज का मौसम",
     partlyCloudy: "आंशिक बादल, नमी 65%",
@@ -762,6 +811,7 @@ export const translations: Record<Language, Record<string, string>> = {
     detectedDisease: "पहचाना गया रोग",
     remedies: "उपचार",
     listen: "सुनें",
+<<<<<<< HEAD
     confidence: "विश्वास",
     treatment: "उपचार",
     saveScan: "स्कैन सहेजें",
@@ -770,6 +820,8 @@ export const translations: Record<Language, Record<string, string>> = {
     organicOption: "जैविक विकल्प",
     detectedDiseaseLabel: "पहचाना गया रोग",
     readAloud: "जोर से पढ़ें",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     recommendation: "सुझाव",
     holdWheat: "गेहूँ की फसल 3-5 दिन रोकें। अधिक मांग के कारण भाव और बढ़ने की उम्मीद है।",
@@ -793,6 +845,7 @@ export const translations: Record<Language, Record<string, string>> = {
     organicSolutions: "जैविक समाधान",
     testAgain: "दोबारा जाँचें",
     optimal: "इष्टतम",
+<<<<<<< HEAD
     soilHealthCheck: "मिट्टी स्वास्थ्य जाँच",
     uploadSoilPhoto: "तत्काल AI विश्लेषण प्राप्त करने के लिए फोटो अपलोड करें।",
     camera: "कैमरा",
@@ -809,6 +862,8 @@ export const translations: Record<Language, Record<string, string>> = {
     soilTypeLabel: "मिट्टी का प्रकार",
     moistureLabel: "नमी",
     recommendationLabel: "सुझाव",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     wheatGrowth: "गेहूँ की वृद्धि",
     stageOf: "चरण 4 / 7",
@@ -841,6 +896,7 @@ export const translations: Record<Language, Record<string, string>> = {
     deficient: "कमी",
 
     changeLanguage: "भाषा बदलें",
+<<<<<<< HEAD
     all: "सभी",
     description: "विवरण",
     noProductsFound: "आपकी खोज से मेल खाने वाले कोई उत्पाद नहीं मिले।",
@@ -928,6 +984,8 @@ export const translations: Record<Language, Record<string, string>> = {
     waterRecorded: "पानी डालना रिकॉर्ड किया गया।",
     photoAdded: "ट्रैकर में फोटो जोड़ा गया।",
     profileSaved: "प्रोफाइल सहेजा गया।",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   },
 
   ml: {
@@ -947,12 +1005,17 @@ export const translations: Record<Language, Record<string, string>> = {
     market: "വിപണി",
     schemes: "പദ്ധതികള്‍",
     soil: "മണ്ണ്",
+<<<<<<< HEAD
     community: "സമൂഹം",
     advisor: "AI ഉപദേഷ്ടാവ്",
     advisorSubtitle: "വ്യക്തിഗത വിദഗ്ദ്ധ ഉപദേശം",
 
     greeting: "ഹലോ കര്‍ഷക!",
     hello: "ഹലോ",
+=======
+
+    greeting: "ഹലോ കര്‍ഷക!",
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     howCanIHelp: "ഇന്ന് എനിക്ക് എങ്ങനെ സഹായിക്കാം?",
     todaysWeather: "ഇന്നത്തെ കാലാവസ്ഥ",
     partlyCloudy: "ഭാഗിക മേഘാവൃതം, ഈര്‍പ്പം 65%",
@@ -978,6 +1041,7 @@ export const translations: Record<Language, Record<string, string>> = {
     detectedDisease: "കണ്ടെത്തിയ രോഗം",
     remedies: "പരിഹാരങ്ങള്‍",
     listen: "കേള്‍ക്കുക",
+<<<<<<< HEAD
     confidence: "വിശ്വാസ്യത",
     treatment: "ചികിത്സ",
     saveScan: "സ്കാൻ സംരക്ഷിക്കുക",
@@ -986,6 +1050,8 @@ export const translations: Record<Language, Record<string, string>> = {
     organicOption: "ജൈവ മാർഗ്ഗം",
     detectedDiseaseLabel: "കണ്ടെത്തിയ രോഗം",
     readAloud: "വായിച്ചു കേൾപ്പിക്കുക",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     recommendation: "ശുപാര്‍ശ",
     holdWheat: "ഗോതമ്പ് വിള 3-5 ദിവസം സൂക്ഷിക്കുക. ഉയര്‍ന്ന ഡിമാന്‍ഡ് കാരണം വിലകള്‍ ഉയരും.",
@@ -1009,6 +1075,7 @@ export const translations: Record<Language, Record<string, string>> = {
     organicSolutions: "ജൈവ പരിഹാരങ്ങള്‍",
     testAgain: "വീണ്ടും പരിശോധിക്കുക",
     optimal: "ഒപ്റ്റിമല്‍",
+<<<<<<< HEAD
     soilHealthCheck: "മണ്ണ് ആരോഗ്യ പരിശോധന",
     uploadSoilPhoto: "തൽക്ഷണ AI വിശകലനം ലഭിക്കാൻ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക.",
     camera: "ക്യാമറ",
@@ -1025,6 +1092,8 @@ export const translations: Record<Language, Record<string, string>> = {
     soilTypeLabel: "മണ്ണ് തരം",
     moistureLabel: "ഈർപ്പം",
     recommendationLabel: "ശുപാർശ",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
 
     wheatGrowth: "ഗോതമ്പ് വളര്‍ച്ച",
     stageOf: "ഘട്ടം 4 / 7",
@@ -1057,6 +1126,7 @@ export const translations: Record<Language, Record<string, string>> = {
     deficient: "കുറവ്",
 
     changeLanguage: "ഭാഷ മാറ്റുക",
+<<<<<<< HEAD
     all: "എല്ലാം",
     description: "വിവരണം",
     noProductsFound: "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ഉൽപ്പന്നങ്ങളൊന്നും കണ്ടെത്തിയില്ല.",
@@ -1144,5 +1214,7 @@ export const translations: Record<Language, Record<string, string>> = {
     waterRecorded: "നനച്ച വിവരം രേഖപ്പെടുത്തി.",
     photoAdded: "ട്രാക്കറിലേക്ക് ഫോട്ടോ ചേർത്തു.",
     profileSaved: "പ്രൊഫൈൽ സേവ് ചെയ്തു.",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
   },
 }

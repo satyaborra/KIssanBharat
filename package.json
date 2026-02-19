@@ -9,11 +9,16 @@
     "lint": "eslint ."
   },
   "dependencies": {
+<<<<<<< HEAD
     "@ai-sdk/google": "^3.0.29",
     "@ai-sdk/huggingface": "^1.0.32",
     "@ai-sdk/react": "^3.0.91",
     "@hookform/resolvers": "^3.9.1",
     "@huggingface/inference": "^4.13.12",
+=======
+    "@hookform/resolvers": "^3.9.1",
+    "@vercel/analytics": "1.6.1",
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     "@radix-ui/react-accordion": "1.2.12",
     "@radix-ui/react-alert-dialog": "1.1.15",
     "@radix-ui/react-aspect-ratio": "1.1.8",
@@ -41,9 +46,12 @@
     "@radix-ui/react-toggle": "1.1.10",
     "@radix-ui/react-toggle-group": "1.1.11",
     "@radix-ui/react-tooltip": "1.2.8",
+<<<<<<< HEAD
     "@types/uuid": "^11.0.0",
     "@vercel/analytics": "1.6.1",
     "ai": "^6.0.86",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     "autoprefixer": "^10.4.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -62,8 +70,11 @@
     "recharts": "2.15.0",
     "sonner": "^1.7.1",
     "tailwind-merge": "^3.3.1",
+<<<<<<< HEAD
     "ts-morph": "^27.0.2",
     "uuid": "^13.0.0",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     "vaul": "^1.1.2",
     "zod": "^3.24.1"
   },
@@ -72,7 +83,10 @@
     "@types/node": "^22",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+<<<<<<< HEAD
     "eslint": "^10.0.0",
+=======
+>>>>>>> 6e100d8e38f324aae4be8c17650e268538ef474b
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
     "tw-animate-css": "1.3.3",
